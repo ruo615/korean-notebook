@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韓語小手帳 · Creamy Korean Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fdf8f2;
+      --bg-card: #fffdf9;
+      --bg-soft-pink: #fce8e6;
+      --bg-soft-sage: #e6f0ea;
+      --bg-soft-blue: #e7eff8;
+      --bg-soft-yellow: #fdf2d6;
+      --accent-pink: #e58e88;
+      --accent-pink-dark: #d2736d;
+      --accent-sage: #7ea68e;
+      --accent-blue: #789bc2;
+      --accent-amber: #d99b43;
+      --text-main: #4a403a;
+      --text-sub: #7d6f66;
+      --border-soft: #efe3d5;
+      --shadow-soft: 0 8px 24px rgba(138, 114, 96, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#eadccd 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-soft-yellow);
+      border: 1px solid #f2dfb1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7c5c26;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-pink);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-pink);
+      border-color: var(--accent-pink);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(229, 142, 136, 0.35);
+    }
+
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary { background: var(--accent-pink); color: #fff; }
+    .btn-primary:hover { background: var(--accent-pink-dark); }
+    .btn-sage { background: var(--accent-sage); color: #fff; }
+    .btn-sage:hover { opacity: 0.9; }
+    .btn-blue { background: var(--accent-blue); color: #fff; }
+    .btn-blue:hover { opacity: 0.92; }
+    .btn-outline {
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--accent-pink); }
+
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: 'Noto Sans KR', 'Noto Sans TC', sans-serif;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag-pink { background: var(--bg-soft-pink); color: #b5544e; }
+    .tag-sage { background: var(--bg-soft-sage); color: #4a755b; }
+    .tag-blue { background: var(--bg-soft-blue); color: #45688f; }
+    .tag-yellow { background: var(--bg-soft-yellow); color: #8c6522; }
+
+    .quiz-box {
+      background: #fffcf7;
+      border: 2px dashed #e6d5c1;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: var(--text-main);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: #fff;
+      font-size: 1rem;
+      font-family: 'Noto Sans KR', 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover { border-color: var(--accent-pink); background: #fff8f7; }
+    .option-btn.correct { border-color: var(--accent-sage); background: var(--bg-soft-sage); font-weight: 700; }
+    .option-btn.wrong { border-color: var(--accent-pink); background: var(--bg-soft-pink); }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft-blue);
+      border-left: 5px solid var(--accent-blue);
+      display: none;
+    }
+
+    .key-box {
+      background: var(--bg-soft-blue);
+      border: 1px solid #c9dcf2;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .key-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .trans-prompt {
+      background: var(--bg-soft-yellow);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .trans-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      display: none;
+    }
+
+    .score-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .check-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.94rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .vocab-kr {
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-family: 'Noto Sans KR', sans-serif;
+      margin: 8px 0 4px;
+      color: var(--text-main);
+    }
+
+    .vocab-meaning {
+      font-size: 1rem;
+      color: var(--accent-pink-dark);
+      font-weight: 700;
+    }
+
+    .vocab-detail {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .grammar-item {
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .grammar-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #b5544e;
+      font-family: 'Noto Sans KR', sans-serif;
+      margin-bottom: 6px;
+    }
+
+    .example-box {
+      background: var(--bg-cream);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      font-size: 0.93rem;
+    }
+
+    .collocation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .collo-card {
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>🧸 韓語小手帳 · Creamy Korean Lab</h1>
+      <p id="data-source-badge">文法 · 單字 · 搭配動詞 · 每日練習 · 自動批改翻譯室</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 今日完成：<span id="stat-done">0</span> 題</div>
+      <div class="stat-pill">📌 錯題複習池：<span id="stat-wrong">0</span> 題</div>
+      <div class="stat-pill">⭐ 已熟記單字：<span id="stat-mastered">0</span> 個</div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('practice', this)">🎯 每日練習（題庫測驗）</button>
+    <button class="tab-btn" onclick="switchTab('translate', this)">✍️ 自動批改翻譯區</button>
+    <button class="tab-btn" onclick="switchTab('vocab', this)">🗂️ 單字卡庫</button>
+    <button class="tab-btn" onclick="switchTab('grammar', this)">📖 文法筆記</button>
+    <button class="tab-btn" onclick="switchTab('collocation', this)">🔗 搭配動詞</button>
+    <button class="tab-btn" onclick="switchTab('extra', this)">💡 情境會話＆靈感本</button>
+  </nav>
+
+  <!-- 1. 每日練習 -->
+  <section id="sec-practice" class="section active">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🎯 綜合題庫練習（文法 / 單字 / 搭配動詞）</h2>
+          <p style="font-size:0.88rem;color:var(--text-sub);">答錯的題目會自動存入「錯題複習池」，隨時可切換專攻錯題！</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="quiz-category" style="width:auto;" onchange="loadNextQuestion()">
+            <option value="all">全部題型混合</option>
+            <option value="grammar">只練文法</option>
+            <option value="vocab">只練單字</option>
+            <option value="collocation">只練搭配動詞</option>
+            <option value="wrong">🔥 只練錯題複習池</option>
+          </select>
+          <button class="btn btn-primary" onclick="loadNextQuestion()">下一題 ➜</button>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="q-tag" class="tag tag-pink">文法</span>
+          <span id="q-counter" style="font-size:0.85rem;color:var(--text-sub);">題庫總數：-- 題</span>
+        </div>
+        <div id="q-text" class="quiz-question">載入題目中...</div>
+
+        <div id="q-options" class="options-grid"></div>
+
+        <div id="q-fill-area" style="display:none;margin-bottom:14px;">
+          <div style="display:flex;gap:10px;">
+            <input type="text" id="q-fill-input" placeholder="請輸入正確韓文填空..." onkeydown="if(event.key==='Enter') checkFillAnswer()" />
+            <button class="btn btn-sage" style="white-space:nowrap;" onclick="checkFillAnswer()">送出檢查</button>
+          </div>
+        </div>
+
+        <div id="q-feedback" class="feedback-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 自動批改翻譯區 -->
+  <section id="sec-translate" class="section">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">✍️ 自動批改翻譯室（中翻韓實戰）</h2>
+          <p style="font-size:0.88rem;color:var(--text-sub);">可先用「快速規則檢查」，或設定本機金鑰後按「🤖 AI 深度批改」獲得完整文法與語氣解析。</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <select id="trans-level" style="width:auto;" onchange="loadTranslationPrompt()">
+            <option value="all">全部難度</option>
+            <option value="basic">初級生活</option>
+            <option value="intermediate">初中級進階</option>
+          </select>
+          <button class="btn btn-outline" onclick="loadTranslationPrompt()">換一題題目 🎲</button>
+        </div>
+      </div>
+
+      <!-- 本機瀏覽器暫存 API Key 設定 -->
+      <div class="key-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <strong style="font-size:0.9rem;color:#35567a;">🔑 本機 AI 批改金鑰設定（只存在這台裝置的瀏覽器，不上傳 GitHub）</strong>
+          <span id="key-status" style="font-size:0.82rem;font-weight:700;color:#4a755b;">尚未設定金鑰</span>
+        </div>
+        <div class="key-row">
+          <input type="password" id="gemini-key-input" placeholder="貼上你的 Gemini API Key（AIza...）" style="flex:1;min-width:220px;" />
+          <button class="btn btn-sage" onclick="saveApiKey()">儲存到本機</button>
+          <button class="btn btn-outline" onclick="clearApiKey()">清除</button>
+        </div>
+      </div>
+
+      <div class="trans-prompt">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span id="t-level-tag" class="tag tag-yellow">初級生活</span>
+          <span id="t-hint-grammar" style="font-size:0.84rem;color:#7c5c26;font-weight:700;">建議句型：-아/어서</span>
+        </div>
+        <div id="t-chinese" style="font-size:1.2rem;font-weight:700;margin:6px 0;">題目載入中...</div>
+        <div id="t-keywords-hint" style="font-size:0.86rem;color:var(--text-sub);">💡 提示單字：載入中...</div>
+      </div>
+
+      <textarea id="t-user-input" rows="3" placeholder="請在這裡輸入你的韓文翻譯（建議使用 해요體）..."></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-blue" onclick="aiGradeTranslation()">🤖 AI 深度批改</button>
+        <button class="btn btn-primary" onclick="gradeTranslation()">⚡ 快速規則檢查</button>
+        <button class="btn btn-outline" onclick="showReferenceTranslation()">偷看參考解答</button>
+      </div>
+
+      <div id="t-result" class="trans-result"></div>
+    </div>
+  </section>
+
+  <!-- 3. 單字卡庫 -->
+  <section id="sec-vocab" class="section">
+    <div class="card">
+      <div class="section-header">
+        <h2 class="section-title">🗂️ 高頻單字卡庫（點擊卡片可切換熟記狀態）</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="vocab-search" placeholder="搜尋韓文或中文..." style="width:200px;" oninput="renderVocab()" />
+          <select id="vocab-filter" style="width:auto;" onchange="renderVocab()">
+            <option value="all">全部單字</option>
+            <option value="unmastered">還沒熟記</option>
+            <option value="mastered">已熟記 ⭐</option>
+          </select>
+        </div>
+      </div>
+      <div id="vocab-list" class="vocab-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. 文法筆記 -->
+  <section id="sec-grammar" class="section">
+    <div class="card">
+      <div class="section-header">
+        <h2 class="section-title">📖 核心文法筆記本</h2>
+        <input type="text" id="grammar-search" placeholder="搜尋文法或中文語意..." style="width:220px;" oninput="renderGrammar()" />
+      </div>
+      <div id="grammar-list"></div>
+    </div>
+  </section>
+
+  <!-- 5. 搭配動詞 -->
+  <section id="sec-collocation" class="section">
+    <div class="card">
+      <div class="section-header">
+        <h2 class="section-title">🔗 必背搭配動詞（拒絕中式直譯）</h2>
+        <input type="text" id="collo-search" placeholder="搜尋名詞或動詞..." style="width:220px;" oninput="renderCollocations()" />
+      </div>
+      <div id="collo-list" class="collocation-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. 情境會話 + 個人靈感造句本 -->
+  <section id="sec-extra" class="section">
+    <div class="card">
+      <h2 class="section-title" style="margin-bottom:14px;">💬 實用情境小劇場</h2>
+      <div id="dialogue-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" style="margin-bottom:8px;">📝 我的造句＆靈感筆記本（自動儲存）</h2>
+      <p style="font-size:0.88rem;color:var(--text-sub);margin-bottom:12px;">把平常看到的句子、想練習的造句記在這裡，資料會自動存在你的瀏覽器裡。</p>
+      <div style="display:grid;gap:10px;margin-bottom:12px;">
+        <input type="text" id="note-kr" placeholder="韓文句子（例如：오늘 기분이 좋아서 맛있는 걸 먹고 싶어요.）" />
+        <input type="text" id="note-zh" placeholder="中文意思 / 筆記重點" />
+        <button class="btn btn-sage" style="width:fit-content;" onclick="addCustomNote()">➕ 新增到筆記本</button>
+      </div>
+      <div id="custom-notes-list"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {
+  vocab: [
+    { id: 'v1', kr: '기분', pos: '名詞', zh: '心情、情緒', note: '常搭 기분이 좋다 / 나쁘다 / 전환하다', exKr: '오늘 기분이 정말 좋아요.', exZh: '今天心情真的很好。' },
+    { id: 'v2', kr: '고르다', pos: '動詞', zh: '挑選、選擇', note: '⚠️ 르不規則：골라요 / 골랐어요', exKr: '선물을 고르고 있어요.', exZh: '正在挑選禮物。' },
+    { id: 'v3', kr: '확인하다', pos: '動詞', zh: '確認、核對', note: '網購、時間、訊息確認必用', exKr: '주문을 다시 확인해 주세요.', exZh: '請再確認一次訂單。' },
+    { id: 'v4', kr: '피곤하다', pos: '形容詞', zh: '累的、疲倦的', note: '口語常加 너무 / 엄청', exKr: '어제 늦게 자서 좀 피곤해요.', exZh: '昨天晚睡所以有點累。' },
+    { id: 'v5', kr: '준비하다', pos: '動詞', zh: '準備', note: '名詞形：준비', exKr: '여행을 준비하고 있어요.', exZh: '正在準備旅行。' },
+    { id: 'v6', kr: '결정하다', pos: '動詞', zh: '決定', note: '常搭 -기로 결정하다', exKr: '아직 못 결정했어요.', exZh: '還沒能決定。' },
+    { id: 'v7', kr: '어울리다', pos: '動詞', zh: '適合、相稱、搭配', note: '穿搭、顏色、風格很適合時用', exKr: '이 색깔이 정말 잘 어울려요.', exZh: '這個顏色真的很適合你。' },
+    { id: 'v8', kr: '부드럽다', pos: '形容詞', zh: '柔和的、柔軟的、溫柔的', note: '⚠️ ㅂ不規則：부드러워요', exKr: '분위기가 참 부드러워요.', exZh: '氣氛真的很柔和。' },
+    { id: 'v9', kr: '바쁘다', pos: '形容詞', zh: '忙碌的', note: '⚠️ 으脫落：바빠요 / 바빴어요', exKr: '요즘 일이 많아서 바빠요.', exZh: '最近事情很多所以很忙。' },
+    { id: 'v10', kr: '기다리다', pos: '動詞', zh: '等待', note: '等某人/某物：-을/를 기다리다', exKr: '조금만 기다려 주세요.', exZh: '請稍等一下。' },
+    { id: 'v11', kr: '도착하다', pos: '動詞', zh: '到達、抵達', note: '地點助詞用 에（집에 도착하다）', exKr: '방금 집에 도착했어요.', exZh: '剛剛到家了。' },
+    { id: 'v12', kr: '주문하다', pos: '動詞', zh: '點餐、訂購', note: '名詞：주문（訂單）', exKr: '인터넷으로 옷을 주문했어요.', exZh: '在網路上訂了衣服。' },
+    { id: 'v13', kr: '귀엽다', pos: '形容詞', zh: '可愛的', note: '⚠️ ㅂ不規則：귀여워요', exKr: '강아지가 너무 귀여워요.', exZh: '小狗太可愛了。' },
+    { id: 'v14', kr: '취소하다', pos: '動詞', zh: '取消', note: '預約、訂單取消：예약을 취소하다', exKr: '일정이 바뀌어서 예약을 취소했어요.', exZh: '行程變動所以取消了預約。' },
+    { id: 'v15', kr: '편하다', pos: '形容詞', zh: '舒服的、自在的、方便的', note: '區分：편리하다（便利）vs 편하다（舒適/自在）', exKr: '이 신발이 발이 편해요.', exZh: '這雙鞋穿起來腳很舒服。' },
+    { id: 'v16', kr: '생각나다', pos: '動詞', zh: '想起、浮現念頭', note: '⚠️ 主詞助詞常配 이/가（고향이 생각나요）', exKr: '갑자기 좋은 아이디어가 생각났어요.', exZh: '突然想到一個好點子。' },
+    { id: 'v17', kr: '따뜻하다', pos: '形容詞', zh: '溫暖的', note: '天氣、飲料、心意都可用', exKr: '따뜻한 차 한 잔 마실래요?', exZh: '要喝一杯熱茶嗎？' },
+    { id: 'v18', kr: '천천히', pos: '副詞', zh: '慢慢地', note: '搭配動詞使用', exKr: '천천히 골라도 돼요.', exZh: '慢慢挑也可以喔。' }
+  ],
+
+  grammar: [
+    {
+      id: 'g1',
+      pattern: '-(으)ㄹ 것 같다',
+      meaning: '好像…、應該會…（溫和推測）',
+      nuance: '韓國人日常最高頻句型！把話說得委婉不武斷，根據眼前線索推測未來或現在的狀態。',
+      compare: '過去推測用 -(으)ㄴ 것 같다（어제 비가 온 것 같아요 昨天好像下雨了）。',
+      examples: [
+        { kr: '오늘 오후에 비가 올 것 같아요.', zh: '今天下午好像會下雨。' },
+        { kr: '이 디자인이 더 인기가 많을 것 같아요.', zh: '這個設計好像會更受歡迎。' }
+      ]
+    },
+    {
+      id: 'g2',
+      pattern: '-아/어서',
+      meaning: '因為…所以… / 做完A接著做B',
+      nuance: '表示自然而然的因果關係。⚠️ 注意：句尾絕對不能接祈使句(-으세요)或共動句(-ㅂ시다)！',
+      compare: '若句尾要接「請…/一起…」，要改用 -(으)니까。',
+      examples: [
+        { kr: '날씨가 추워서 따뜻한 옷을 입었어요.', zh: '因為天氣冷，所以穿了暖和的衣服。' },
+        { kr: '카페에 가서 공부할 거예요.', zh: '要去咖啡廳讀書。（去那裡接著讀書）' }
+      ]
+    },
+    {
+      id: 'g3',
+      pattern: '-(으)니까',
+      meaning: '因為…（主觀理由、提出建議或命令）',
+      nuance: '講話者提出自己認為的理由，後面常接「一起做吧、請這樣做、應該會…」等句型。',
+      compare: '對比 -아/어서：피곤하니까 일찍 자요.（因為累了，早點睡吧 ✅）',
+      examples: [
+        { kr: '시간이 없으니까 택시를 탑시다.', zh: '因為沒時間了，我們搭計程車吧。' },
+        { kr: '내가 도와줄 거니까 걱정하지 마세요.', zh: '我會幫你的，所以別擔心。' }
+      ]
+    },
+    {
+      id: 'g4',
+      pattern: '-고 있다',
+      meaning: '正在…（動作進行中）',
+      nuance: '直接接在動詞詞幹後，表達當下正在進行的動作或持續狀態。',
+      compare: '敬語尊稱可用 -고 계시다。',
+      examples: [
+        { kr: '지금 한국어 단어를 외우고 있어요.', zh: '現在正在背韓文單字。' },
+        { kr: '친구가 밖에서 기다리고 있어요.', zh: '朋友正在外面等著。' }
+      ]
+    },
+    {
+      id: 'g5',
+      pattern: '-(으)려고 하다',
+      meaning: '打算要…、想要…',
+      nuance: '表達說話者內心的計畫或意圖，比 -(으)ㄹ 거예요 更強調「有這個打算」。',
+      compare: '詞幹有收尾音用 -으려고，無收尾音或 ㄹ 收尾用 -려고。',
+      examples: [
+        { kr: '주말에 집에서 푹 쉬려고 해요.', zh: '週末打算在家好好休息。' },
+        { kr: '내일부터 매일 10분씩 공부하려고 해요.', zh: '打算從明天開始每天讀10分鐘。' }
+      ]
+    },
+    {
+      id: 'g6',
+      pattern: '-아/어 보다',
+      meaning: '試試看…、嘗試做…',
+      nuance: '加在動詞後面，讓語氣聽起來更輕鬆、有嘗試或經驗的意味。',
+      compare: '過去式 -아/어 봤어요 表示「曾經做過某事」。',
+      examples: [
+        { kr: '이 옷을 한번 입어 봐도 돼요?', zh: '這件衣服可以試穿看看嗎？' },
+        { kr: '한국 드라마를 자막 없이 봐 봤어요.', zh: '試著無字幕看過韓劇了。' }
+      ]
+    },
+    {
+      id: 'g7',
+      pattern: '-(으)ㄹ 수 있다 / 없다',
+      meaning: '能夠… / 不能夠…（能力或可能性）',
+      nuance: '表達客觀條件允許或個人能力做得到／做不到。',
+      compare: '口語中「不能」也常直接用 못 + 動詞（못 가요）。',
+      examples: [
+        { kr: '내일 일찍 일어날 수 있어요?', zh: '明天能早起嗎？' },
+        { kr: '비가 너무 많이 와서 밖에 나갈 수 없어요.', zh: '雨下太大了，沒辦法出門。' }
+      ]
+    },
+    {
+      id: 'g8',
+      pattern: '-지만',
+      meaning: '雖然…但是…',
+      nuance: '最直覺的轉折連接詞，直接接在動詞、形容詞詞幹或過去式 았/었 後面。',
+      compare: '比 -는데 的轉折語氣更直接明確。',
+      examples: [
+        { kr: '조금 어렵지만 재미있어요.', zh: '雖然有點難，但是很有趣。' },
+        { kr: '가격은 비싸지만 품질이 정말 좋아요.', zh: '雖然價格貴，但品質真的很好。' }
+      ]
+    }
+  ],
+
+  collocations: [
+    { kr: '기분을 전환하다', zh: '轉換心情', tip: '中文常想用 바꾸다，但「轉換心情」最道地是用 전환하다 或 기분을 풀다。', ex: '산책하면서 기분을 전환했어요.（散步順便轉換了心情。）' },
+    { kr: '계획을 세우다', zh: '擬定計畫', tip: '計畫是用「立起來(세우다)」，不要直譯成 만들다。', ex: '새해 계획을 세우고 있어요.（正在擬定新年計畫。）' },
+    { kr: '시간을 맞추다', zh: '配合時間、對時間', tip: '約見面調整彼此時間時超好用。', ex: '다음 주에 시간 한번 맞춰 봐요.（下週我們找時間約一下吧。）' },
+    { kr: '마음에 들다', zh: '中意、喜歡', tip: '⚠️ 助詞固定配 에（이 가방이 마음에 들어요 我喜歡這個包包）。', ex: '색깔이 딱 마음에 들어요.（顏色正合我意。）' },
+    { kr: '감기에 걸리다', zh: '感冒', tip: '感冒在韓文是「被感冒勾住(걸리다)」，不是 하다。', ex: '환절기라 감기에 걸리기 쉬워요.（換季很容易感冒。）' },
+    { kr: '약속을 지키다', zh: '遵守約定', tip: '反義詞是 약속을 어기다（爽約/違約）。', ex: '그는 항상 약속을 잘 지켜요.（他總是很有信用遵守約定。）' },
+    { kr: '사진을 찍다', zh: '拍照', tip: '拍照、拍影片都用 찍다（동영상을 찍다）。', ex: '여기서 사진 한 장 찍을까요?（我們在這裡拍張照嗎？）' },
+    { kr: '전화를 걸다 / 받다', zh: '打電話 / 接電話', tip: '掛電話則是 전화를 끊다。', ex: '나중에 다시 전화 걸게요.（晚點再打電話給你。）' },
+    { kr: '잠이 오다 / 잠이 들다', zh: '想睡覺 / 睡著', tip: '「睡不著」常用 잠이 안 와요。', ex: '커피를 마셔서 잠이 안 와요.（喝了咖啡所以睡不著。）' },
+    { kr: '눈에 띄다', zh: '顯眼、引人注目', tip: '設計很亮眼、一眼就看到時常用。', ex: '파스텔 톤이라 눈에 확 띄어요.（因為是粉嫩色調所以很吸睛。）' }
+  ],
+
+  quizzes: [
+    { id: 'q1', cat: 'grammar', type: 'choice', q: '因為天氣很冷，所以想喝熱茶。→ 날씨가 추____ 따뜻한 차를 마시고 싶어요.', options: ['워서', '우니까', '우고', '지만'], ans: '워서', exp: '「춥다」遇到母音開頭的 -아/어서 時，ㅂ 變規則會變成「추워서」。後面是想喝熱茶（陳述句），用 -아/어서 最自然。' },
+    { id: 'q2', cat: 'grammar', type: 'choice', q: '因為沒時間了，我們搭計程車吧！→ 시간이 없____ 택시를 탑시다.', options: ['으니까', '어서', '지만', '려고'], ans: '으니까', exp: '句尾是共動句「탑시다（搭吧）」，表示原因時必須用 -(으)니까，不能用 -아/어서！' },
+    { id: 'q3', cat: 'collocation', type: 'choice', q: '「擬定旅遊計畫」的正確韓文搭配是？', options: ['여행 계획을 세우다', '여행 계획을 만들다', '여행 계획을 입다', '여행 계획을 걸리다'], ans: '여행 계획을 세우다', exp: '「計畫（계획）」在韓文習慣搭配動詞「세우다（建立/擬定）」。' },
+    { id: 'q4', cat: 'collocation', type: 'choice', q: '這個包包很合我意（我很喜歡）。→ 이 가방이 정말 마음에 ____.', options: ['들어요', '해요', '타요', '봐요'], ans: '들어요', exp: '「마음에 들다」是固定高頻搭配，意思是「中意、喜歡」。' },
+    { id: 'q5', cat: 'vocab', type: 'choice', q: '「고르다（挑選）」加上 -아/어요 的正確變化是？', options: ['골라요', '고르어요', '고러요', '골어요'], ans: '골라요', exp: '「고르다」屬於「르 不規則變化」，遇母音時 으 脫落並補一個 ㄹ，變成「골라요」。' },
+    { id: 'q6', cat: 'vocab', type: 'choice', q: '「부드럽다（柔和的）」加上 -아/어요 的正確變化是？', options: ['부드러워요', '부드럽어요', '부드러아요', '부드러요'], ans: '부드러워요', exp: '「부드럽다」是 ㅂ 不規則形容詞，ㅂ 變成 우 後加上 어요 → 부드러워요。' },
+    { id: 'q7', cat: 'grammar', type: 'fill', q: '【填空】明天好像會下雨。（提示：오다 + -(으)ㄹ 것 같다）→ 내일 비가 ________.', ans: ['올 것 같아요', '올 것 같습니다'], exp: '오다 沒有收尾音，加上 -ㄹ 것 같아요 變成「올 것 같아요」。' },
+    { id: 'q8', cat: 'collocation', type: 'fill', q: '【填空】我感冒了，所以今天要在家休息。（提示：감기에 ___ + -아서）→ 감기에 ________ 오늘 집에서 쉴 거예요.', ans: ['걸려서'], exp: '感冒是「감기에 걸리다」，加上 -아서 變成「걸려서」。' },
+    { id: 'q9', cat: 'grammar', type: 'choice', q: '週末打算在家好好休息。→ 주말에 집에서 푹 쉬____ 해요.', options: ['려고', '으려고', '아서', '지만'], ans: '려고', exp: '「쉬다」詞幹沒有收尾音，表示打算做某事直接接「-려고 해요」。' },
+    { id: 'q10', cat: 'vocab', type: 'choice', q: '「這雙鞋穿起來腳很舒服」，空格應填入？→ 이 신발이 발이 ____.', options: ['편해요', '편리해요', '피곤해요', '바빠요'], ans: '편해요', exp: '「편하다」指身體感覺舒適、心情自在；「편리하다」則是指交通或設施很便利。' },
+    { id: 'q11', cat: 'collocation', type: 'choice', q: '「換季容易感冒」與「轉換心情」分別搭配哪兩個動詞？', options: ['걸리다 / 전환하다', '하다 / 바꾸다', '들다 / 세우다', '맞추다 / 찍다'], ans: '걸리다 / 전환하다', exp: '감기에 걸리다（感冒）、기분을 전환하다（轉換心情）。' },
+    { id: 'q12', cat: 'grammar', type: 'fill', q: '【填空】這件衣服可以試穿看看嗎？（提示：입다 + -아/어 보다）→ 이 옷을 한번 ________ 돼요?', ans: ['입어 봐도', '입어봐도'], exp: '입다 接 -아/어 보다 變成「입어 보다」，加上「可以…嗎」-아/어도 돼요 → 입어 봐도 돼요?' }
+  ],
+
+  translations: [
+    {
+      id: 't1',
+      level: 'basic',
+      zh: '今天心情很好，所以想去挑可愛的東西。',
+      grammarHint: '-아/어서（因為…所以…）＋ -고 싶다（想…）',
+      keywordsHint: '오늘(今天), 기분(心情), 좋다(好), 귀엽다(可愛), 고르다(挑選)',
+      requiredRoots: ['오늘', '기분', '좋', '귀여', '고르'],
+      grammarPatterns: ['아서', '어서', '좋아서', '고 싶'],
+      refStandard: '오늘 기분이 좋아서 귀여운 걸 고르러 가고 싶어요.',
+      refCasual: '오늘 기분 좋아서 귀여운 거 좀 보러 가고 싶어요!'
+    },
+    {
+      id: 't2',
+      level: 'basic',
+      zh: '因為最近很忙，所以晚上只讀一點韓文。',
+      grammarHint: '-아/어서（原因）＋ 副詞 조금 / 잠깐',
+      keywordsHint: '요즘(最近), 바쁘다(忙), 밤(晚上), 한국어(韓文), 공부하다(讀書)',
+      requiredRoots: ['요즘', '바빠', '한국어', '공부'],
+      grammarPatterns: ['바빠서', '어요', '아요', '해요'],
+      refStandard: '요즘 바빠서 밤에 한국어를 조금만 공부해요.',
+      refCasual: '요즘 너무 바빠서 밤에 잠깐씩만 한국어 공부해요.'
+    },
+    {
+      id: 't3',
+      level: 'intermediate',
+      zh: '這個設計顏色很柔和，應該會很受歡迎。',
+      grammarHint: '-(으)ㄹ 것 같다（好像會…、應該會…）',
+      keywordsHint: '이 디자인(這個設計), 색깔(顏色), 부드럽다(柔和), 인기가 많다(受歡迎)',
+      requiredRoots: ['디자인', '색', '부드러', '인기'],
+      grammarPatterns: ['것 같', '을 것 같', 'ㄹ 것 같'],
+      refStandard: '이 디자인은 색깔이 부드러워서 인기가 많을 것 같아요.',
+      refCasual: '이 디자인 색감이 진짜 부드러워서 인기 많을 것 같아요!'
+    },
+    {
+      id: 't4',
+      level: 'intermediate',
+      zh: '我還沒決定要買哪一個，先確認一下訂單再說。',
+      grammarHint: '-아/어 보다（試著…確認一下）',
+      keywordsHint: '아직(還沒), 결정하다(決定), 먼저(先), 주문(訂單), 확인하다(確認)',
+      requiredRoots: ['아직', '결정', '주문', '확인'],
+      grammarPatterns: ['못', '안', '확인해'],
+      refStandard: '어떤 걸 살지 아직 못 결정해서 먼저 주문을 확인해 볼게요.',
+      refCasual: '뭐 살지 아직 못 정해서 일단 주문부터 확인해 볼게요.'
+    },
+    {
+      id: 't5',
+      level: 'basic',
+      zh: '週末打算在家好好休息，順便轉換心情。',
+      grammarHint: '-(으)려고 하다（打算要…）＋ 搭配動詞 기분을 전환하다',
+      keywordsHint: '주말(週末), 집(家), 푹 쉬다(好好休息), 기분을 전환하다(轉換心情)',
+      requiredRoots: ['주말', '집', '쉬', '기분'],
+      grammarPatterns: ['려고', '전환'],
+      refStandard: '주말에 집에서 푹 쉬면서 기분을 전환하려고 해요.',
+      refCasual: '주말엔 집에서 푹 쉬면서 기분 전환 좀 하려고요.'
+    }
+  ],
+
+  dialogues: [
+    {
+      title: '🛍️ 網購與挑款日常對話',
+      lines: [
+        { speaker: 'A', kr: '이 두 개 중에 어떤 게 더 나을 것 같아?', zh: '這兩個裡面你覺得哪個好像比較好？' },
+        { speaker: 'B', kr: '음, 파스텔 톤이 분위기도 부드럽고 훨씬 잘 어울릴 것 같아!', zh: '嗯，粉嫩色調氣氛很柔和，感覺會更適合你！' },
+        { speaker: 'A', kr: '고마워! 그럼 재고 있는지 먼저 확인해 볼게.', zh: '謝謝！那我先確認看看還有沒有現貨。' }
+      ]
+    },
+    {
+      title: '☕ 下班／下課後的療癒聊天',
+      lines: [
+        { speaker: 'A', kr: '오늘 하루 종일 바빠서 진짜 피곤하다.', zh: '今天整天都很忙，真的好累喔。' },
+        { speaker: 'B', kr: '고생했어! 따뜻한 거 마시면서 좀 쉬어.', zh: '辛苦啦！喝點熱的稍微休息一下吧。' }
+      ]
+    }
+  ]
+};
+
+let state = {
+  doneCount: Number(localStorage.getItem('kr_doneCount') || 0),
+  wrongIds: JSON.parse(localStorage.getItem('kr_wrongIds') || '[]'),
+  masteredIds: JSON.parse(localStorage.getItem('kr_masteredIds') || '[]'),
+  customNotes: JSON.parse(localStorage.getItem('kr_customNotes') || '[]'),
+  currentQuiz: null,
+  currentTrans: null
+};
+
+function saveState() {
+  localStorage.setItem('kr_doneCount', state.doneCount);
+  localStorage.setItem('kr_wrongIds', JSON.stringify(state.wrongIds));
+  localStorage.setItem('kr_masteredIds', JSON.stringify(state.masteredIds));
+  localStorage.setItem('kr_customNotes', JSON.stringify(state.customNotes));
+  updateStatsUI();
+}
+
+function updateStatsUI() {
+  document.getElementById('stat-done').textContent = state.doneCount;
+  document.getElementById('stat-wrong').textContent = state.wrongIds.length;
+  document.getElementById('stat-mastered').textContent = state.masteredIds.length;
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tabName).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ==========================================================================
+   🔑 本機瀏覽器 API Key 管理與 AI 深度批改
+   ========================================================================== */
+function refreshKeyStatusUI() {
+  const key = (localStorage.getItem('kr_gemini_key') || '').trim();
+  const statusEl = document.getElementById('key-status');
+  const inputEl = document.getElementById('gemini-key-input');
+  if (key) {
+    statusEl.textContent = '✅ 已儲存於本機瀏覽器';
+    statusEl.style.color = '#4a755b';
+    if (!inputEl.value) inputEl.value = key;
+  } else {
+    statusEl.textContent = '尚未設定金鑰（可使用離線快速檢查）';
+    statusEl.style.color = '#7d6f66';
+  }
+}
+
+function saveApiKey() {
+  const val = document.getElementById('gemini-key-input').value.trim();
+  if (!val) {
+    alert('請先貼上你的 Gemini API Key 再按儲存。');
+    return;
+  }
+  localStorage.setItem('kr_gemini_key', val);
+  refreshKeyStatusUI();
+  alert('已安全存放在這台裝置的瀏覽器中！');
+}
+
+function clearApiKey() {
+  localStorage.removeItem('kr_gemini_key');
+  document.getElementById('gemini-key-input').value = '';
+  refreshKeyStatusUI();
+}
+
+async function aiGradeTranslation() {
+  const apiKey = (localStorage.getItem('kr_gemini_key') || '').trim();
+  const userKr = document.getElementById('t-user-input').value.trim();
+  const zhPrompt = state.currentTrans?.zh || '';
+  const resBox = document.getElementById('t-result');
+
+  if (!apiKey) {
+    alert('請先在上方輸入並儲存你的 Gemini API Key（只會存在這台裝置的瀏覽器裡）。');
+    return;
+  }
+  if (!userKr) {
+    alert('請先輸入你的韓文翻譯再按 AI 批改喔！');
+    return;
+  }
+
+  resBox.style.display = 'block';
+  resBox.innerHTML = '🤖 正在請 AI 老師逐句解析你的韓文翻譯...';
+
+  const prompt = `你是親切且細心的韓語家教。請以繁體中文批改以下中翻韓練習：
+中文題目：${zhPrompt}
+學習者作答：${userKr}
+
+請依序清楚說明：
+1. 語意與整體評價（給出 0~100 分與一句鼓勵/重點）
+2. 文法、助詞與不規則變化檢查
+3. 詞彙與搭配動詞建議
+4. 修正後的自然韓文（附上「標準禮貌版」與「日常口語版」）`;
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.error?.message || 'API 請求失敗');
+    }
+    const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || '沒有收到解析內容';
+    state.doneCount += 1;
+    saveState();
+    resBox.innerHTML = `<div style="white-space:pre-wrap;line-height:1.72;">${aiText}</div>`;
+  } catch (err) {
+    resBox.innerHTML = `⚠️ AI 批改失敗：${err.message}（可先點「快速規則檢查」，或確認金鑰與模型名稱是否正確）。`;
+  }
+}
+
+/* ==========================================================================
+   🎯 每日練習題庫引擎
+   ========================================================================== */
+function loadNextQuestion() {
+  const cat = document.getElementById('quiz-category').value;
+  let pool = DATA.quizzes;
+
+  if (cat === 'wrong') {
+    pool = DATA.quizzes.filter(item => state.wrongIds.includes(item.id));
+    if (pool.length === 0) {
+      document.getElementById('q-text').textContent = '🎉 太棒了！目前錯題複習池是空的，先切換到「全部題型混合」繼續練習吧！';
+      document.getElementById('q-options').innerHTML = '';
+      document.getElementById('q-fill-area').style.display = 'none';
+      document.getElementById('q-feedback').style.display = 'none';
+      return;
+    }
+  } else if (cat !== 'all') {
+    pool = DATA.quizzes.filter(item => item.cat === cat);
+  }
+
+  let candidates = pool.filter(q => !state.currentQuiz || q.id !== state.currentQuiz.id);
+  if (candidates.length === 0) candidates = pool;
+
+  const q = candidates[Math.floor(Math.random() * candidates.length)];
+  state.currentQuiz = q;
+
+  const catLabel = { grammar: '📖 文法', vocab: '🗂️ 單字', collocation: '🔗 搭配動詞' };
+  document.getElementById('q-tag').textContent = catLabel[q.cat] || '練習';
+  document.getElementById('q-counter').textContent = `目前篩選題庫：${pool.length} 題`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-feedback').style.display = 'none';
+
+  const optContainer = document.getElementById('q-options');
+  const fillArea = document.getElementById('q-fill-area');
+  optContainer.innerHTML = '';
+
+  if (q.type === 'choice') {
+    fillArea.style.display = 'none';
+    const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+    shuffled.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => handleChoiceAnswer(btn, opt);
+      optContainer.appendChild(btn);
+    });
+  } else {
+    fillArea.style.display = 'block';
+    document.getElementById('q-fill-input').value = '';
+    document.getElementById('q-fill-input').focus();
+  }
+}
+
+function handleChoiceAnswer(btn, selected) {
+  const q = state.currentQuiz;
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const isCorrect = selected === q.ans;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    recordQuizResult(q.id, true);
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => { if (b.textContent === q.ans) b.classList.add('correct'); });
+    recordQuizResult(q.id, false);
+  }
+  showQuizFeedback(isCorrect, q.ans, q.exp);
+}
+
+function checkFillAnswer() {
+  const q = state.currentQuiz;
+  const userVal = document.getElementById('q-fill-input').value.trim().replace(/\s+/g, ' ');
+  if (!userVal) return;
+
+  const ansList = Array.isArray(q.ans) ? q.ans : [q.ans];
+  const normalizedAnswers = ansList.map(a => a.replace(/\s+/g, ''));
+  const isCorrect = normalizedAnswers.includes(userVal.replace(/\s+/g, ''));
+
+  recordQuizResult(q.id, isCorrect);
+  showQuizFeedback(isCorrect, ansList[0], q.exp);
+}
+
+function recordQuizResult(qId, isCorrect) {
+  state.doneCount += 1;
+  if (isCorrect) {
+    state.wrongIds = state.wrongIds.filter(id => id !== qId);
+  } else if (!state.wrongIds.includes(qId)) {
+    state.wrongIds.push(qId);
+  }
+  saveState();
+}
+
+function showQuizFeedback(isCorrect, correctAns, exp) {
+  const fb = document.getElementById('q-feedback');
+  fb.style.display = 'block';
+  fb.style.background = isCorrect ? 'var(--bg-soft-sage)' : 'var(--bg-soft-pink)';
+  fb.style.borderLeftColor = isCorrect ? 'var(--accent-sage)' : 'var(--accent-pink)';
+  fb.innerHTML = `
+    <div style="font-weight:700;margin-bottom:4px;">
+      ${isCorrect ? '🎉 答對了！太棒了～' : '💡 差一點點！這題已自動加入錯題複習池'}
+    </div>
+    <div style="margin-bottom:4px;"><strong>正確答案：</strong>${correctAns}</div>
+    <div style="font-size:0.92rem;"><strong>解析：</strong>${exp}</div>
+  `;
+}
+
+/* ==========================================================================
+   ✍️ 快速規則檢查
+   ========================================================================== */
+function loadTranslationPrompt() {
+  const level = document.getElementById('trans-level').value;
+  let pool = DATA.translations;
+  if (level !== 'all') pool = pool.filter(t => t.level === level);
+
+  let candidates = pool.filter(t => !state.currentTrans || t.id !== state.currentTrans.id);
+  if (candidates.length === 0) candidates = pool;
+
+  const t = candidates[Math.floor(Math.random() * candidates.length)];
+  state.currentTrans = t;
+
+  document.getElementById('t-level-tag').textContent = t.level === 'basic' ? '初級生活' : '初中級進階';
+  document.getElementById('t-hint-grammar').textContent = '建議句型：' + t.grammarHint;
+  document.getElementById('t-chinese').textContent = '「' + t.zh + '」';
+  document.getElementById('t-keywords-hint').textContent = '💡 提示單字：' + t.keywordsHint;
+  document.getElementById('t-user-input').value = '';
+  document.getElementById('t-result').style.display = 'none';
+}
+
+function gradeTranslation() {
+  const t = state.currentTrans;
+  const rawInput = document.getElementById('t-user-input').value.trim();
+  const resBox = document.getElementById('t-result');
+
+  if (!rawInput) {
+    alert('先寫寫看你的韓文翻譯再按檢查喔！');
+    return;
+  }
+
+  const hasHangul = /[가-힣]/.test(rawInput);
+  if (!hasHangul) {
+    resBox.style.display = 'block';
+    resBox.innerHTML = '⚠️ 系統偵測到輸入內容沒有韓文字母，請切換韓文輸入法再試一次喔！';
+    return;
+  }
+
+  let matchedRoots = [];
+  let missingRoots = [];
+  t.requiredRoots.forEach(root => {
+    if (rawInput.includes(root)) matchedRoots.push(root);
+    else missingRoots.push(root);
+  });
+  const vocabScore = Math.round((matchedRoots.length / t.requiredRoots.length) * 50);
+
+  const matchedGrammar = t.grammarPatterns.some(pat => rawInput.includes(pat));
+  const endsPolitely = /(요|니다|세요|까요|데요|군요)[.?!~]?$/.test(rawInput);
+  let grammarScore = 0;
+  if (matchedGrammar) grammarScore += 30;
+  if (endsPolitely) grammarScore += 20;
+
+  const totalScore = Math.min(100, vocabScore + grammarScore);
+
+  let badgeStyle = 'background:var(--bg-soft-sage);color:#3f6e52;';
+  let comment = '🌟 關鍵字與句型都命中！建議再按「AI 深度批改」確認細節。';
+  if (totalScore < 60) {
+    badgeStyle = 'background:var(--bg-soft-pink);color:#a84842;';
+    comment = '💪 很有嘗試精神！建議對照下方缺少的關鍵詞與文法提示再微調一次。';
+  } else if (totalScore < 85) {
+    badgeStyle = 'background:var(--bg-soft-yellow);color:#855e1e;';
+    comment = '✨ 語意已經很接近了！再注意一下句型連接或句尾語氣會更自然。';
+  }
+
+  state.doneCount += 1;
+  saveState();
+
+  resBox.style.display = 'block';
+  resBox.innerHTML = `
+    <span class="score-badge" style="${badgeStyle}">快速規則參考分：${totalScore} 分</span>
+    <p style="font-weight:700;margin-bottom:8px;">${comment}</p>
+    <ul class="check-list">
+      <li><strong>1. 核心詞彙檢查：</strong>已使用 <code>${matchedRoots.join(', ') || '無'}</code>
+        ${missingRoots.length ? `｜建議可補充包含 <code>${missingRoots.join(', ')}</code> 相關表達` : '（關鍵詞全數命中！✅）'}
+      </li>
+      <li><strong>2. 目標句型檢測：</strong>${matchedGrammar ? '✅ 有成功運用到目標文法結構！' : `💡 建議試著套用本題目標句型：<strong>${t.grammarHint}</strong>`}</li>
+      <li><strong>3. 句尾語氣檢測：</strong>${endsPolitely ? '✅ 句尾敬語（해요體 / 습니다體）自然完整。' : '💡 提醒：韓文禮貌口語句尾記得加上 <strong>-아/어요</strong> 或 <strong>-(으)ㄹ게요</strong> 喔！'}</li>
+      <li><strong>4. 標準參考翻譯：</strong><span style="color:#b5544e;font-weight:700;">${t.refStandard}</span></li>
+      <li><strong>5. 母語者自然口語版：</strong><span style="color:#4a755b;font-weight:700;">${t.refCasual}</span></li>
+    </ul>
+  `;
+}
+
+function showReferenceTranslation() {
+  const t = state.currentTrans;
+  const resBox = document.getElementById('t-result');
+  resBox.style.display = 'block';
+  resBox.innerHTML = `
+    <div style="font-weight:700;margin-bottom:6px;">📖 本題參考解答</div>
+    <p><strong>標準自然版：</strong><span style="color:#b5544e;font-weight:700;">${t.refStandard}</span></p>
+    <p style="margin-top:4px;"><strong>日常口語版：</strong><span style="color:#4a755b;font-weight:700;">${t.refCasual}</span></p>
+  `;
+}
+
+/* ==========================================================================
+   🗂️ 渲染單字卡、文法筆記、搭配動詞、會話與筆記本
+   ========================================================================== */
+function toggleMastered(id) {
+  if (state.masteredIds.includes(id)) {
+    state.masteredIds = state.masteredIds.filter(item => item !== id);
+  } else {
+    state.masteredIds.push(id);
+  }
+  saveState();
+  renderVocab();
+}
+
+function renderVocab() {
+  const kw = document.getElementById('vocab-search').value.trim().toLowerCase();
+  const filter = document.getElementById('vocab-filter').value;
+  const container = document.getElementById('vocab-list');
+
+  const list = DATA.vocab.filter(v => {
+    const matchText = v.kr.includes(kw) || v.zh.toLowerCase().includes(kw);
+    const isMastered = state.masteredIds.includes(v.id);
+    if (filter === 'mastered' && !isMastered) return false;
+    if (filter === 'unmastered' && isMastered) return false;
+    return matchText;
+  });
+
+  container.innerHTML = list.map(v => {
+    const isMastered = state.masteredIds.includes(v.id);
+    return `
+      <div class="vocab-card" onclick="toggleMastered('${v.id}')" style="${isMastered ? 'border-color:var(--accent-sage);background:#f7fbf8;' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="tag tag-blue">${v.pos}</span>
+          <span style="font-size:0.82rem;font-weight:700;color:${isMastered ? 'var(--accent-sage)' : '#b0a296'};">
+            ${isMastered ? '⭐ 已熟記' : '☆ 點擊標記熟記'}
+          </span>
+        </div>
+        <div class="vocab-kr">${v.kr}</div>
+        <div class="vocab-meaning">${v.zh}</div>
+        <div class="vocab-detail">
+          <div style="margin-bottom:4px;">📌 ${v.note}</div>
+          <div>💬 ${v.exKr}<br><span style="color:#96887f;">${v.exZh}</span></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderGrammar() {
+  const kw = document.getElementById('grammar-search').value.trim().toLowerCase();
+  const container = document.getElementById('grammar-list');
+
+  const list = DATA.grammar.filter(g =>
+    g.pattern.toLowerCase().includes(kw) || g.meaning.toLowerCase().includes(kw) || g.nuance.toLowerCase().includes(kw)
+  );
+
+  container.innerHTML = list.map(g => `
+    <div class="grammar-item">
+      <div class="grammar-title">${g.pattern} <span style="font-size:0.95rem;color:var(--text-main);">｜${g.meaning}</span></div>
+      <p style="font-size:0.93rem;margin-bottom:6px;"><strong>核心語感：</strong>${g.nuance}</p>
+      <p style="font-size:0.88rem;color:var(--text-sub);"><strong>對比提醒：</strong>${g.compare}</p>
+      <div class="example-box">
+        ${g.examples.map(ex => `<div style="margin-bottom:4px;">🇰🇷 <strong>${ex.kr}</strong><br><span style="color:var(--text-sub);">🇹🇼 ${ex.zh}</span></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCollocations() {
+  const kw = document.getElementById('collo-search').value.trim().toLowerCase();
+  const container = document.getElementById('collo-list');
+
+  const list = DATA.collocations.filter(c =>
+    c.kr.includes(kw) || c.zh.toLowerCase().includes(kw)
+  );
+
+  container.innerHTML = list.map(c => `
+    <div class="collo-card">
+      <span class="tag tag-pink">高頻搭配</span>
+      <div style="font-size:1.2rem;font-weight:700;margin:8px 0 4px;font-family:'Noto Sans KR',sans-serif;">${c.kr}</div>
+      <div style="font-weight:700;color:#b5544e;margin-bottom:8px;">${c.zh}</div>
+      <p style="font-size:0.88rem;color:var(--text-sub);margin-bottom:8px;">💡 ${c.tip}</p>
+      <div class="example-box" style="font-size:0.86rem;">${c.ex}</div>
+    </div>
+  `).join('');
+}
+
+function renderDialogues() {
+  document.getElementById('dialogue-list').innerHTML = DATA.dialogues.map(d => `
+    <div class="grammar-item">
+      <div style="font-weight:700;margin-bottom:10px;">${d.title}</div>
+      ${d.lines.map(l => `
+        <div style="margin-bottom:8px;">
+          <span class="tag tag-sage">${l.speaker}</span> <strong>${l.kr}</strong>
+          <div style="font-size:0.88rem;color:var(--text-sub);padding-left:34px;">${l.zh}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function addCustomNote() {
+  const kr = document.getElementById('note-kr').value.trim();
+  const zh = document.getElementById('note-zh').value.trim();
+  if (!kr) return;
+  state.customNotes.unshift({ id: Date.now(), kr, zh });
+  document.getElementById('note-kr').value = '';
+  document.getElementById('note-zh').value = '';
+  saveState();
+  renderCustomNotes();
+}
+
+function deleteCustomNote(id) {
+  state.customNotes = state.customNotes.filter(n => n.id !== id);
+  saveState();
+  renderCustomNotes();
+}
+
+function renderCustomNotes() {
+  const container = document.getElementById('custom-notes-list');
+  if (state.customNotes.length === 0) {
+    container.innerHTML = '<p style="font-size:0.88rem;color:var(--text-sub);">目前還沒有自訂筆記，快寫下第一句吧！</p>';
+    return;
+  }
+  container.innerHTML = state.customNotes.map(n => `
+    <div class="example-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <div style="font-weight:700;">${n.kr}</div>
+        <div style="font-size:0.86rem;color:var(--text-sub);">${n.zh}</div>
+      </div>
+      <button class="btn btn-outline" style="padding:4px 10px;font-size:0.8rem;" onclick="deleteCustomNote(${n.id})">刪除</button>
+    </div>
+  `).join('');
+}
+
+function mergeUniqueByKey(baseList, extraList, keyFn) {
+  const seen = new Set(baseList.map(keyFn));
+  const merged = [...baseList];
+  (extraList || []).forEach(item => {
+    const k = keyFn(item);
+    if (k && !seen.has(k)) {
+      merged.push(item);
+      seen.add(k);
+    }
+  });
+  return merged;
+}
+
+async function initApp() {
+  try {
+    const res = await fetch('./kr_data.json?t=' + Date.now());
+    if (res.ok) {
+      const ext = await res.json();
+      DATA.vocab = mergeUniqueByKey(DATA.vocab, ext.vocab, x => x.kr);
+      DATA.grammar = mergeUniqueByKey(DATA.grammar, ext.grammar, x => x.pattern);
+      DATA.collocations = mergeUniqueByKey(DATA.collocations, ext.collocations, x => x.kr);
+      DATA.quizzes = mergeUniqueByKey(DATA.quizzes, ext.quizzes, x => x.q);
+      DATA.translations = mergeUniqueByKey(DATA.translations, ext.translations, x => x.zh);
+      if (ext.dialogues?.length) {
+        DATA.dialogues = mergeUniqueByKey(DATA.dialogues, ext.dialogues, x => x.title);
+      }
+      document.getElementById('data-source-badge').textContent =
+        `✨ 已連線擴充題庫（單字 ${DATA.vocab.length} · 文法 ${DATA.grammar.length} · 題庫 ${DATA.quizzes.length}）`;
+    }
+  } catch (err) {
+    console.log('使用內建基礎題庫：', err);
+  }
+
+  refreshKeyStatusUI();
+  updateStatsUI();
+  loadNextQuestion();
+  loadTranslationPrompt();
+  renderVocab();
+  renderGrammar();
+  renderCollocations();
+  renderDialogues();
+  renderCustomNotes();
+}
+
+initApp();
+</script>
+</body>
+</html>
