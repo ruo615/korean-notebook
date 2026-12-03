@@ -687,20 +687,7 @@ const DATA = {
     { kr: '눈에 띄다', zh: '顯眼、引人注目', tip: '設計很亮眼、一眼就看到時常用。', ex: '파스텔 톤이라 눈에 확 띄어요.（因為是粉嫩色調所以很吸睛。）' }
   ],
 
-  quizzes: [
-    { id: 'q1', cat: 'grammar', type: 'choice', q: '因為天氣很冷，所以想喝熱茶。→ 날씨가 추____ 따뜻한 차를 마시고 싶어요.', options: ['워서', '우니까', '우고', '지만'], ans: '워서', exp: '「춥다」遇到母音開頭的 -아/어서 時，ㅂ 變規則會變成「추워서」。後面是想喝熱茶（陳述句），用 -아/어서 最自然。' },
-    { id: 'q2', cat: 'grammar', type: 'choice', q: '因為沒時間了，我們搭計程車吧！→ 시간이 없____ 택시를 탑시다.', options: ['으니까', '어서', '지만', '려고'], ans: '으니까', exp: '句尾是共動句「탑시다（搭吧）」，表示原因時必須用 -(으)니까，不能用 -아/어서！' },
-    { id: 'q3', cat: 'collocation', type: 'choice', q: '「擬定旅遊計畫」的正確韓文搭配是？', options: ['여행 계획을 세우다', '여행 계획을 만들다', '여행 계획을 입다', '여행 계획을 걸리다'], ans: '여행 계획을 세우다', exp: '「計畫（계획）」在韓文習慣搭配動詞「세우다（建立/擬定）」。' },
-    { id: 'q4', cat: 'collocation', type: 'choice', q: '這個包包很合我意（我很喜歡）。→ 이 가방이 정말 마음에 ____.', options: ['들어요', '해요', '타요', '봐요'], ans: '들어요', exp: '「마음에 들다」是固定高頻搭配，意思是「中意、喜歡」。' },
-    { id: 'q5', cat: 'vocab', type: 'choice', q: '「고르다（挑選）」加上 -아/어요 的正確變化是？', options: ['골라요', '고르어요', '고러요', '골어요'], ans: '골라요', exp: '「고르다」屬於「르 不規則變化」，遇母音時 으 脫落並補一個 ㄹ，變成「골라요」。' },
-    { id: 'q6', cat: 'vocab', type: 'choice', q: '「부드럽다（柔和的）」加上 -아/어요 的正確變化是？', options: ['부드러워요', '부드럽어요', '부드러아요', '부드러요'], ans: '부드러워요', exp: '「부드럽다」是 ㅂ 不規則形容詞，ㅂ 變成 우 後加上 어요 → 부드러워요。' },
-    { id: 'q7', cat: 'grammar', type: 'fill', q: '【填空】明天好像會下雨。（提示：오다 + -(으)ㄹ 것 같다）→ 내일 비가 ________.', ans: ['올 것 같아요', '올 것 같습니다'], exp: '오다 沒有收尾音，加上 -ㄹ 것 같아요 變成「올 것 같아요」。' },
-    { id: 'q8', cat: 'collocation', type: 'fill', q: '【填空】我感冒了，所以今天要在家休息。（提示：감기에 ___ + -아서）→ 감기에 ________ 오늘 집에서 쉴 거예요.', ans: ['걸려서'], exp: '感冒是「감기에 걸리다」，加上 -아서 變成「걸려서」。' },
-    { id: 'q9', cat: 'grammar', type: 'choice', q: '週末打算在家好好休息。→ 주말에 집에서 푹 쉬____ 해요.', options: ['려고', '으려고', '아서', '지만'], ans: '려고', exp: '「쉬다」詞幹沒有收尾音，表示打算做某事直接接「-려고 해요」。' },
-    { id: 'q10', cat: 'vocab', type: 'choice', q: '「這雙鞋穿起來腳很舒服」，空格應填入？→ 이 신발이 발이 ____.', options: ['편해요', '편리해요', '피곤해요', '바빠요'], ans: '편해요', exp: '「편하다」指身體感覺舒適、心情自在；「편리하다」則是指交通或設施很便利。' },
-    { id: 'q11', cat: 'collocation', type: 'choice', q: '「換季容易感冒」與「轉換心情」分別搭配哪兩個動詞？', options: ['걸리다 / 전환하다', '하다 / 바꾸다', '들다 / 세우다', '맞추다 / 찍다'], ans: '걸리다 / 전환하다', exp: '감기에 걸리다（感冒）、기분을 전환하다（轉換心情）。' },
-    { id: 'q12', cat: 'grammar', type: 'fill', q: '【填空】這件衣服可以試穿看看嗎？（提示：입다 + -아/어 보다）→ 이 옷을 한번 ________ 돼요?', ans: ['입어 봐도', '입어봐도'], exp: '입다 接 -아/어 보다 變成「입어 보다」，加上「可以…嗎」-아/어도 돼요 → 입어 봐도 돼요?' }
-  ],
+  quizzes: [ ],
 
   translations: [
     {
@@ -951,16 +938,21 @@ function handleChoiceAnswer(btn, selected) {
   const allBtns = document.querySelectorAll('.option-btn');
   allBtns.forEach(b => b.disabled = true);
 
-  const isCorrect = selected === q.ans;
+  const ansList = Array.isArray(q.ans) ? q.ans : [q.ans];
+  const isCorrect = ansList.includes(selected);
+  const displayAns = ansList.join(' / ');
+
   if (isCorrect) {
     btn.classList.add('correct');
     recordQuizResult(q.id, true);
   } else {
     btn.classList.add('wrong');
-    allBtns.forEach(b => { if (b.textContent === q.ans) b.classList.add('correct'); });
+    allBtns.forEach(b => {
+      if (ansList.includes(b.textContent)) b.classList.add('correct');
+    });
     recordQuizResult(q.id, false);
   }
-  showQuizFeedback(isCorrect, q.ans, q.exp);
+  showQuizFeedback(isCorrect, displayAns, q.exp);
 }
 
 function checkFillAnswer() {
